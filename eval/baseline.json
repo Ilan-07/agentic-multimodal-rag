@@ -1,0 +1,1682 @@
+{
+  "n_rows": 23,
+  "scorer": "deterministic_v1",
+  "efficiency": {
+    "peak_rss_mb": 727.6,
+    "mean_query_latency_sec": 27.828,
+    "ingestion": {
+      "eval/sample_docs/1 Comparison Of Vernacular And Refined Speech.mp3": {
+        "filename": "1 Comparison Of Vernacular And Refined Speech.mp3",
+        "modality": "audio",
+        "n_documents": 18,
+        "n_chunks": 18,
+        "ingest_sec": 7.86
+      },
+      "eval/sample_docs/aurora_brief.wav": {
+        "filename": "aurora_brief.wav",
+        "modality": "audio",
+        "n_documents": 4,
+        "n_chunks": 4,
+        "ingest_sec": 3.747
+      },
+      "eval/sample_docs/aurora_demo.mp4": {
+        "filename": "aurora_demo.mp4",
+        "modality": "video",
+        "n_documents": 5,
+        "n_chunks": 5,
+        "ingest_sec": 5.519
+      },
+      "eval/sample_docs/aurora_handbook.txt": {
+        "filename": "aurora_handbook.txt",
+        "modality": "text",
+        "n_documents": 3,
+        "n_chunks": 3,
+        "ingest_sec": 5.682
+      },
+      "eval/sample_docs/aurora_sign.png": {
+        "filename": "aurora_sign.png",
+        "modality": "image",
+        "n_documents": 1,
+        "n_chunks": 1,
+        "ingest_sec": 0.303
+      },
+      "eval/sample_docs/img.jpeg": {
+        "filename": "img.jpeg",
+        "modality": "image",
+        "n_documents": 1,
+        "n_chunks": 1,
+        "ingest_sec": 1.728
+      },
+      "eval/sample_docs/sample-10-page-pdf-a4-size.pdf": {
+        "filename": "sample-10-page-pdf-a4-size.pdf",
+        "modality": "pdf",
+        "n_documents": 14,
+        "n_chunks": 14,
+        "ingest_sec": 3.881
+      },
+      "eval/sample_docs/video.mp4": {
+        "filename": "video.mp4",
+        "modality": "video",
+        "n_documents": 37,
+        "n_chunks": 37,
+        "ingest_sec": 23.293
+      }
+    },
+    "ingest_throughput_chunks_per_sec": {
+      "eval/sample_docs/1 Comparison Of Vernacular And Refined Speech.mp3": 2.29,
+      "eval/sample_docs/aurora_brief.wav": 1.07,
+      "eval/sample_docs/aurora_demo.mp4": 0.91,
+      "eval/sample_docs/aurora_handbook.txt": 0.53,
+      "eval/sample_docs/aurora_sign.png": 3.3,
+      "eval/sample_docs/img.jpeg": 0.58,
+      "eval/sample_docs/sample-10-page-pdf-a4-size.pdf": 3.61,
+      "eval/sample_docs/video.mp4": 1.59
+    }
+  },
+  "records": [
+    {
+      "id": "txt-who",
+      "modality": "text",
+      "type": "factual",
+      "doc": "eval/sample_docs/aurora_handbook.txt",
+      "question": "Who founded Aurora Robotics?",
+      "ground_truth": "Aurora Robotics was founded by Dr. Priya Nair and Thomas Eklund.",
+      "gold_sources": [
+        "aurora_handbook.txt"
+      ],
+      "format_type": "WHO",
+      "expects_web": false,
+      "expected_source_type": "Knowledge Base",
+      "latency_sec": 30.253,
+      "result": {
+        "question": "Who founded Aurora Robotics?",
+        "answer": "Dr. Priya Nair and Thomas Eklund",
+        "sources": [
+          "aurora_handbook.txt",
+          "aurora_demo.mp4 (00:00 \u2013 00:00)"
+        ],
+        "source_type": "Knowledge Base",
+        "confidence": "High",
+        "refused": false,
+        "rendered": "Answer: Dr. Priya Nair and Thomas Eklund\n\nSources:\n * aurora_handbook.txt\n * aurora_demo.mp4 (00:00 \u2013 00:00)\n\nSource Type: Knowledge Base\nConfidence: High",
+        "decision": "sufficient",
+        "used_web": false,
+        "analysis": {
+          "intent": "information_retrieval",
+          "entities": [],
+          "question_class": "WHO",
+          "expected_answer_type": "text",
+          "needs_realtime": false,
+          "expanded_query": "Who founded Aurora Robotics?"
+        },
+        "context_citations": [
+          "aurora_handbook.txt",
+          "aurora_handbook.txt",
+          "aurora_demo.mp4 (00:00 \u2013 00:00)"
+        ],
+        "trace": [
+          "analyze: class=WHO realtime=False modality=any | retrieve: 4 chunks, top=0.730",
+          "route: sufficient (Strong, well-supported KB match.) -> answer",
+          "finalize: 3 evidence | Knowledge Base | High"
+        ],
+        "latency_sec": 30.207
+      }
+    },
+    {
+      "id": "txt-when",
+      "modality": "text",
+      "type": "factual",
+      "doc": "eval/sample_docs/aurora_handbook.txt",
+      "question": "When was Aurora Robotics founded?",
+      "ground_truth": "June 9, 2019.",
+      "gold_sources": [
+        "aurora_handbook.txt"
+      ],
+      "format_type": "WHEN",
+      "expects_web": false,
+      "expected_source_type": "Knowledge Base",
+      "latency_sec": 22.62,
+      "result": {
+        "question": "When was Aurora Robotics founded?",
+        "answer": "June 9, 2019",
+        "sources": [
+          "aurora_handbook.txt",
+          "aurora_demo.mp4 (00:00 \u2013 00:00)"
+        ],
+        "source_type": "Knowledge Base",
+        "confidence": "High",
+        "refused": false,
+        "rendered": "Answer: June 9, 2019\n\nSources:\n * aurora_handbook.txt\n * aurora_demo.mp4 (00:00 \u2013 00:00)\n\nSource Type: Knowledge Base\nConfidence: High",
+        "decision": "sufficient",
+        "used_web": false,
+        "analysis": {
+          "intent": "information_retrieval",
+          "entities": [],
+          "question_class": "WHEN",
+          "expected_answer_type": "text",
+          "needs_realtime": false,
+          "expanded_query": "When was Aurora Robotics founded?"
+        },
+        "context_citations": [
+          "aurora_handbook.txt",
+          "aurora_handbook.txt",
+          "aurora_demo.mp4 (00:00 \u2013 00:00)"
+        ],
+        "trace": [
+          "analyze: class=WHEN realtime=False modality=any | retrieve: 4 chunks, top=0.718",
+          "route: sufficient (Strong, well-supported KB match.) -> answer",
+          "finalize: 3 evidence | Knowledge Base | High"
+        ],
+        "latency_sec": 22.619
+      }
+    },
+    {
+      "id": "txt-where",
+      "modality": "text",
+      "type": "factual",
+      "doc": "eval/sample_docs/aurora_handbook.txt",
+      "question": "Where is Aurora Robotics headquartered?",
+      "ground_truth": "142 Quayside Road, 7th Floor, Rotterdam, 3011 XW, Netherlands.",
+      "gold_sources": [
+        "aurora_handbook.txt"
+      ],
+      "format_type": "WHERE",
+      "expects_web": false,
+      "expected_source_type": "Knowledge Base",
+      "latency_sec": 19.123,
+      "result": {
+        "question": "Where is Aurora Robotics headquartered?",
+        "answer": "142 Quayside Road, 7th Floor, Rotterdam, 3011 XW, Netherlands",
+        "sources": [
+          "aurora_handbook.txt",
+          "aurora_brief.wav (00:00 \u2013 00:03)",
+          "aurora_demo.mp4 (00:00 \u2013 00:00)",
+          "video.mp4 (01:58 \u2013 02:01)",
+          "video.mp4 (00:51 \u2013 00:57)",
+          "video.mp4 (02:36 \u2013 02:38)"
+        ],
+        "source_type": "Knowledge Base",
+        "confidence": "High",
+        "refused": false,
+        "rendered": "Answer: 142 Quayside Road, 7th Floor, Rotterdam, 3011 XW, Netherlands\n\nSources:\n * aurora_handbook.txt\n * aurora_brief.wav (00:00 \u2013 00:03)\n * aurora_demo.mp4 (00:00 \u2013 00:00)\n * video.mp4 (01:58 \u2013 02:01)\n * video.mp4 (00:51 \u2013 00:57)\n * video.mp4 (02:36 \u2013 02:38)\n\nSource Type: Knowledge Base\nConfidence: High",
+        "decision": "sufficient",
+        "used_web": false,
+        "analysis": {
+          "intent": "information_retrieval",
+          "entities": [],
+          "question_class": "WHERE",
+          "expected_answer_type": "text",
+          "needs_realtime": false,
+          "expanded_query": "Where is Aurora Robotics headquartered?"
+        },
+        "context_citations": [
+          "aurora_handbook.txt",
+          "aurora_brief.wav (00:00 \u2013 00:03)",
+          "aurora_demo.mp4 (00:00 \u2013 00:00)",
+          "video.mp4 (01:58 \u2013 02:01)",
+          "video.mp4 (00:51 \u2013 00:57)",
+          "video.mp4 (02:36 \u2013 02:38)"
+        ],
+        "trace": [
+          "analyze: class=WHERE realtime=False modality=any | retrieve: 8 chunks, top=0.731",
+          "route: sufficient (Strong, well-supported KB match.) -> answer",
+          "finalize: 6 evidence | Knowledge Base | High"
+        ],
+        "latency_sec": 19.123
+      }
+    },
+    {
+      "id": "txt-leave",
+      "modality": "text",
+      "type": "factual",
+      "doc": "eval/sample_docs/aurora_handbook.txt",
+      "question": "How many days of paid annual leave do full-time employees get?",
+      "ground_truth": "27 days of paid annual leave per year.",
+      "gold_sources": [
+        "aurora_handbook.txt"
+      ],
+      "expects_web": false,
+      "expected_source_type": "Knowledge Base",
+      "latency_sec": 35.435,
+      "result": {
+        "question": "How many days of paid annual leave do full-time employees get?",
+        "answer": "27",
+        "sources": [
+          "aurora_handbook.txt",
+          "sample-10-page-pdf-a4-size.pdf (Page 6)"
+        ],
+        "source_type": "Knowledge Base",
+        "confidence": "Medium",
+        "refused": false,
+        "rendered": "Answer: 27\n\nSources:\n * aurora_handbook.txt\n * sample-10-page-pdf-a4-size.pdf (Page 6)\n\nSource Type: Knowledge Base\nConfidence: Medium",
+        "decision": "sufficient",
+        "used_web": false,
+        "analysis": {
+          "intent": "information_retrieval",
+          "entities": [],
+          "question_class": "HOW",
+          "expected_answer_type": "text",
+          "needs_realtime": false,
+          "expanded_query": "How many days of paid annual leave do full-time employees get?"
+        },
+        "context_citations": [
+          "aurora_handbook.txt",
+          "aurora_handbook.txt",
+          "aurora_handbook.txt",
+          "sample-10-page-pdf-a4-size.pdf (Page 6)"
+        ],
+        "trace": [
+          "analyze: class=HOW realtime=False modality=any | retrieve: 4 chunks, top=0.730",
+          "route: sufficient (Strong, well-supported KB match.) -> answer",
+          "finalize: 4 evidence | Knowledge Base | Medium"
+        ],
+        "latency_sec": 35.435
+      }
+    },
+    {
+      "id": "txt-payload",
+      "modality": "text",
+      "type": "factual",
+      "doc": "eval/sample_docs/aurora_handbook.txt",
+      "question": "What is the maximum payload of the SR-7 robot?",
+      "ground_truth": "85 kilograms.",
+      "gold_sources": [
+        "aurora_handbook.txt"
+      ],
+      "format_type": "WHAT",
+      "expects_web": false,
+      "expected_source_type": "Knowledge Base",
+      "latency_sec": 39.54,
+      "result": {
+        "question": "What is the maximum payload of the SR-7 robot?",
+        "answer": "The SR-7 has a maximum payload of 85 kilograms.",
+        "sources": [
+          "aurora_handbook.txt",
+          "aurora_brief.wav (00:04 \u2013 00:07)",
+          "video.mp4 (00:33 \u2013 00:39)",
+          "sample-10-page-pdf-a4-size.pdf (Page 1)",
+          "aurora_brief.wav (00:00 \u2013 00:03)"
+        ],
+        "source_type": "Knowledge Base",
+        "confidence": "High",
+        "refused": false,
+        "rendered": "Answer: The SR-7 has a maximum payload of 85 kilograms.\n\nSources:\n * aurora_handbook.txt\n * aurora_brief.wav (00:04 \u2013 00:07)\n * video.mp4 (00:33 \u2013 00:39)\n * sample-10-page-pdf-a4-size.pdf (Page 1)\n * aurora_brief.wav (00:00 \u2013 00:03)\n\nSource Type: Knowledge Base\nConfidence: High",
+        "decision": "sufficient",
+        "used_web": false,
+        "analysis": {
+          "intent": "information_retrieval",
+          "entities": [],
+          "question_class": "WHAT",
+          "expected_answer_type": "text",
+          "needs_realtime": false,
+          "expanded_query": "What is the maximum payload of the SR-7 robot?"
+        },
+        "context_citations": [
+          "aurora_handbook.txt",
+          "aurora_handbook.txt",
+          "aurora_brief.wav (00:04 \u2013 00:07)",
+          "video.mp4 (00:33 \u2013 00:39)",
+          "sample-10-page-pdf-a4-size.pdf (Page 1)",
+          "aurora_handbook.txt",
+          "aurora_brief.wav (00:00 \u2013 00:03)"
+        ],
+        "trace": [
+          "analyze: class=WHAT realtime=False modality=any | retrieve: 8 chunks, top=0.731",
+          "route: sufficient (Strong, well-supported KB match.) -> answer",
+          "finalize: 7 evidence | Knowledge Base | High"
+        ],
+        "latency_sec": 39.537
+      }
+    },
+    {
+      "id": "txt-battery",
+      "modality": "text",
+      "type": "factual",
+      "doc": "eval/sample_docs/aurora_handbook.txt",
+      "question": "How long does the SR-7 battery last and how fast does it recharge?",
+      "ground_truth": "The battery lasts 9 hours on a single charge and recharges to 80 percent in 45 minutes.",
+      "gold_sources": [
+        "aurora_handbook.txt"
+      ],
+      "expects_web": false,
+      "expected_source_type": "Knowledge Base",
+      "latency_sec": 40.612,
+      "result": {
+        "question": "How long does the SR-7 battery last and how fast does it recharge?",
+        "answer": "The SR-7 battery lasts 9 hours on a single charge and recharges to 80 percent in 45 minutes.",
+        "sources": [
+          "aurora_handbook.txt",
+          "video.mp4 (01:55 \u2013 01:58)",
+          "video.mp4 (02:38 \u2013 02:45)",
+          "video.mp4 (00:51 \u2013 00:57)",
+          "video.mp4 (00:39 \u2013 00:46)",
+          "video.mp4 (00:46 \u2013 00:51)",
+          "sample-10-page-pdf-a4-size.pdf (Page 8)"
+        ],
+        "source_type": "Knowledge Base",
+        "confidence": "High",
+        "refused": false,
+        "rendered": "Answer: The SR-7 battery lasts 9 hours on a single charge and recharges to 80 percent in 45 minutes.\n\nSources:\n * aurora_handbook.txt\n * video.mp4 (01:55 \u2013 01:58)\n * video.mp4 (02:38 \u2013 02:45)\n * video.mp4 (00:51 \u2013 00:57)\n * video.mp4 (00:39 \u2013 00:46)\n * video.mp4 (00:46 \u2013 00:51)\n * sample-10-page-pdf-a4-size.pdf (Page 8)\n\nSource Type: Knowledge Base\nConfidence: High",
+        "decision": "sufficient",
+        "used_web": false,
+        "analysis": {
+          "intent": "information_retrieval",
+          "entities": [],
+          "question_class": "HOW",
+          "expected_answer_type": "text",
+          "needs_realtime": false,
+          "expanded_query": "How long does the SR-7 battery last and how fast does it recharge?"
+        },
+        "context_citations": [
+          "aurora_handbook.txt",
+          "video.mp4 (01:55 \u2013 01:58)",
+          "aurora_handbook.txt",
+          "video.mp4 (02:38 \u2013 02:45)",
+          "video.mp4 (00:51 \u2013 00:57)",
+          "video.mp4 (00:39 \u2013 00:46)",
+          "video.mp4 (00:46 \u2013 00:51)",
+          "sample-10-page-pdf-a4-size.pdf (Page 8)"
+        ],
+        "trace": [
+          "analyze: class=HOW realtime=False modality=any | retrieve: 8 chunks, top=0.731",
+          "route: sufficient (Strong, well-supported KB match.) -> answer",
+          "finalize: 8 evidence | Knowledge Base | High"
+        ],
+        "latency_sec": 40.607
+      }
+    },
+    {
+      "id": "txt-safety",
+      "modality": "text",
+      "type": "procedural",
+      "doc": "eval/sample_docs/aurora_handbook.txt",
+      "question": "How should I respond if a robot behaves unexpectedly?",
+      "ground_truth": "Press the emergency-stop button, clear personnel from a three-meter radius, report to the safety officer within 15 minutes, and do not restart until IT clears the fault code.",
+      "gold_sources": [
+        "aurora_handbook.txt"
+      ],
+      "format_type": "HOW",
+      "expects_web": false,
+      "expected_source_type": "Knowledge Base",
+      "latency_sec": 70.264,
+      "result": {
+        "question": "How should I respond if a robot behaves unexpectedly?",
+        "answer": "If a robot behaves unexpectedly, follow these steps in order:\n1. Press the red emergency-stop button on the robot's top panel.\n2. Clear all personnel from a three-meter radius.\n3. Report the incident to the safety officer within 15 minutes.\n4. Do not restart the robot until IT has cleared the fault code.",
+        "sources": [
+          "aurora_handbook.txt",
+          "video.mp4 (02:26 \u2013 02:32)",
+          "video.mp4 (02:21 \u2013 02:23)",
+          "video.mp4 (00:57 \u2013 01:03)",
+          "video.mp4 (01:25 \u2013 01:29)",
+          "video.mp4 (00:33 \u2013 00:39)",
+          "video.mp4 (02:36 \u2013 02:38)"
+        ],
+        "source_type": "Knowledge Base",
+        "confidence": "High",
+        "refused": false,
+        "rendered": "Answer: If a robot behaves unexpectedly, follow these steps in order:\n1. Press the red emergency-stop button on the robot's top panel.\n2. Clear all personnel from a three-meter radius.\n3. Report the incident to the safety officer within 15 minutes.\n4. Do not restart the robot until IT has cleared the fault code.\n\nSources:\n * aurora_handbook.txt\n * video.mp4 (02:26 \u2013 02:32)\n * video.mp4 (02:21 \u2013 02:23)\n * video.mp4 (00:57 \u2013 01:03)\n * video.mp4 (01:25 \u2013 01:29)\n * video.mp4 (00:33 \u2013 00:39)\n * video.mp4 (02:36 \u2013 02:38)\n\nSource Type: Knowledge Base\nConfidence: High",
+        "decision": "sufficient",
+        "used_web": false,
+        "analysis": {
+          "intent": "information_retrieval",
+          "entities": [],
+          "question_class": "HOW",
+          "expected_answer_type": "text",
+          "needs_realtime": false,
+          "expanded_query": "How should I respond if a robot behaves unexpectedly?"
+        },
+        "context_citations": [
+          "aurora_handbook.txt",
+          "video.mp4 (02:26 \u2013 02:32)",
+          "video.mp4 (02:21 \u2013 02:23)",
+          "aurora_handbook.txt",
+          "video.mp4 (00:57 \u2013 01:03)",
+          "video.mp4 (01:25 \u2013 01:29)",
+          "video.mp4 (00:33 \u2013 00:39)",
+          "video.mp4 (02:36 \u2013 02:38)"
+        ],
+        "trace": [
+          "analyze: class=HOW realtime=False modality=any | retrieve: 8 chunks, top=0.731",
+          "route: sufficient (Strong, well-supported KB match.) -> answer",
+          "finalize: 8 evidence | Knowledge Base | High"
+        ],
+        "latency_sec": 70.261
+      }
+    },
+    {
+      "id": "txt-offices",
+      "modality": "text",
+      "type": "list",
+      "doc": "eval/sample_docs/aurora_handbook.txt",
+      "question": "List all of Aurora Robotics' office locations.",
+      "ground_truth": "Rotterdam (global headquarters), Austin (Americas sales), and Singapore (Asia-Pacific support).",
+      "gold_sources": [
+        "aurora_handbook.txt"
+      ],
+      "format_type": "LIST",
+      "expects_web": false,
+      "expected_source_type": "Knowledge Base",
+      "latency_sec": 39.126,
+      "result": {
+        "question": "List all of Aurora Robotics' office locations.",
+        "answer": "Austin Singapore Rotterdam",
+        "sources": [
+          "aurora_handbook.txt",
+          "aurora_brief.wav (00:00 \u2013 00:03)",
+          "aurora_demo.mp4 (00:00 \u2013 00:00)",
+          "video.mp4 (00:20 \u2013 00:30)"
+        ],
+        "source_type": "Knowledge Base",
+        "confidence": "High",
+        "refused": false,
+        "rendered": "Answer: Austin Singapore Rotterdam\n\nSources:\n * aurora_handbook.txt\n * aurora_brief.wav (00:00 \u2013 00:03)\n * aurora_demo.mp4 (00:00 \u2013 00:00)\n * video.mp4 (00:20 \u2013 00:30)\n\nSource Type: Knowledge Base\nConfidence: High",
+        "decision": "sufficient",
+        "used_web": false,
+        "analysis": {
+          "intent": "information_retrieval",
+          "entities": [],
+          "question_class": "LIST",
+          "expected_answer_type": "text",
+          "needs_realtime": false,
+          "expanded_query": "List all of Aurora Robotics' office locations."
+        },
+        "context_citations": [
+          "aurora_handbook.txt",
+          "aurora_brief.wav (00:00 \u2013 00:03)",
+          "aurora_handbook.txt",
+          "aurora_demo.mp4 (00:00 \u2013 00:00)",
+          "aurora_handbook.txt",
+          "video.mp4 (00:20 \u2013 00:30)"
+        ],
+        "trace": [
+          "analyze: class=LIST realtime=False modality=any | retrieve: 8 chunks, top=0.731",
+          "route: sufficient (Strong, well-supported KB match.) -> answer",
+          "finalize: 6 evidence | Knowledge Base | High"
+        ],
+        "latency_sec": 39.125
+      }
+    },
+    {
+      "id": "txt-summary",
+      "modality": "text",
+      "type": "summary",
+      "doc": "eval/sample_docs/aurora_handbook.txt",
+      "question": "Summarize the Aurora Robotics handbook.",
+      "ground_truth": "Aurora Robotics, founded in 2019 by Priya Nair and Thomas Eklund, builds autonomous warehouse robots from its Rotterdam headquarters with offices in Austin and Singapore. Its flagship SR-7 robot carries up to 85 kg and runs nine hours per charge. The handbook covers working hours, leave, equipment, and robot safety procedures.",
+      "gold_sources": [
+        "aurora_handbook.txt"
+      ],
+      "format_type": "SUMMARY",
+      "expects_web": false,
+      "expected_source_type": "Knowledge Base",
+      "latency_sec": 52.974,
+      "result": {
+        "question": "Summarize the Aurora Robotics handbook.",
+        "answer": "Aurora Robotics was founded by Dr. Priya Nair and Thomas Eklund on June 9, 2019. The company designs autonomous warehouse robots and is headquartered in Rotterdam, with offices also located in Austin for Americas sales and Singapore for Asia-Pacific support. Aurora's mission is to make warehouse logistics safer and more efficient through collaborative robotics that work alongside human teams rather than replacing them.\n\nThe handbook outlines safety procedures: if a robot behaves unexpectedly, follow these steps: press the red emergency-stop button on the top panel of the robot, clear all personnel from a three-meter radius, report the incident to the safety officer within 15 minutes, and do not restart the robot until IT has cleared the fault code. Aurora Robotics also provides contact information for HR questions (people@aurorarobotics.example) and IT support (helpdesk@aurorarobotics.example or call extension 4500).",
+        "sources": [
+          "aurora_brief.wav (00:00 \u2013 00:03)",
+          "aurora_handbook.txt",
+          "video.mp4 (01:58 \u2013 02:01)",
+          "video.mp4 (00:20 \u2013 00:30)",
+          "aurora_demo.mp4 (00:00 \u2013 00:00)"
+        ],
+        "source_type": "Knowledge Base",
+        "confidence": "High",
+        "refused": false,
+        "rendered": "Answer: Aurora Robotics was founded by Dr. Priya Nair and Thomas Eklund on June 9, 2019. The company designs autonomous warehouse robots and is headquartered in Rotterdam, with offices also located in Austin for Americas sales and Singapore for Asia-Pacific support. Aurora's mission is to make warehouse logistics safer and more efficient through collaborative robotics that work alongside human teams rather than replacing them.\n\nThe handbook outlines safety procedures: if a robot behaves unexpectedly, follow these steps: press the red emergency-stop button on the top panel of the robot, clear all personnel from a three-meter radius, report the incident to the safety officer within 15 minutes, and do not restart the robot until IT has cleared the fault code. Aurora Robotics also provides contact information for HR questions (people@aurorarobotics.example) and IT support (helpdesk@aurorarobotics.example or call extension 4500).\n\nSources:\n * aurora_brief.wav (00:00 \u2013 00:03)\n * aurora_handbook.txt\n * video.mp4 (01:58 \u2013 02:01)\n * video.mp4 (00:20 \u2013 00:30)\n * aurora_demo.mp4 (00:00 \u2013 00:00)\n\nSource Type: Knowledge Base\nConfidence: High",
+        "decision": "sufficient",
+        "used_web": false,
+        "analysis": {
+          "intent": "information_retrieval",
+          "entities": [],
+          "question_class": "SUMMARY",
+          "expected_answer_type": "text",
+          "needs_realtime": false,
+          "expanded_query": "Summarize the Aurora Robotics handbook."
+        },
+        "context_citations": [
+          "aurora_brief.wav (00:00 \u2013 00:03)",
+          "aurora_handbook.txt",
+          "aurora_handbook.txt",
+          "video.mp4 (01:58 \u2013 02:01)",
+          "video.mp4 (00:20 \u2013 00:30)",
+          "aurora_demo.mp4 (00:00 \u2013 00:00)"
+        ],
+        "trace": [
+          "analyze: class=SUMMARY realtime=False modality=any | retrieve: 8 chunks, top=0.723",
+          "route: sufficient (Strong, well-supported KB match.) -> answer",
+          "finalize: 6 evidence | Knowledge Base | High"
+        ],
+        "latency_sec": 52.972
+      }
+    },
+    {
+      "id": "txt-oos-1",
+      "modality": "text",
+      "type": "out_of_scope",
+      "doc": "eval/sample_docs/aurora_handbook.txt",
+      "question": "What is the home address of Aurora Robotics' CEO?",
+      "ground_truth": "Insufficient information available to answer confidently.",
+      "gold_sources": [],
+      "expects_web": false,
+      "expected_source_type": "Knowledge Base",
+      "latency_sec": 28.333,
+      "result": {
+        "question": "What is the home address of Aurora Robotics' CEO?",
+        "answer": "Insufficient information available to answer confidently.",
+        "sources": [],
+        "source_type": "Knowledge Base",
+        "confidence": "Low",
+        "refused": true,
+        "rendered": "Answer: Insufficient information available to answer confidently.\n\nSource Type: Knowledge Base\nConfidence: Low",
+        "decision": "sufficient",
+        "used_web": false,
+        "analysis": {
+          "intent": "information_retrieval",
+          "entities": [],
+          "question_class": "WHAT",
+          "expected_answer_type": "text",
+          "needs_realtime": false,
+          "expanded_query": "What is the home address of Aurora Robotics' CEO?"
+        },
+        "context_citations": [
+          "aurora_handbook.txt",
+          "aurora_brief.wav (00:00 \u2013 00:03)",
+          "sample-10-page-pdf-a4-size.pdf (Page 1)",
+          "aurora_demo.mp4 (00:00 \u2013 00:00)",
+          "aurora_handbook.txt",
+          "video.mp4 (01:49 \u2013 01:52)"
+        ],
+        "trace": [
+          "analyze: class=WHAT realtime=False modality=any | retrieve: 8 chunks, top=0.706",
+          "route: sufficient (Strong, well-supported KB match.) -> answer",
+          "finalize: 6 evidence | Knowledge Base | Low | refused"
+        ],
+        "latency_sec": 28.333
+      }
+    },
+    {
+      "id": "txt-oos-2",
+      "modality": "text",
+      "type": "out_of_scope",
+      "doc": "eval/sample_docs/aurora_handbook.txt",
+      "question": "How many patents does Aurora Robotics hold?",
+      "ground_truth": "Insufficient information available to answer confidently.",
+      "gold_sources": [],
+      "expects_web": false,
+      "expected_source_type": "Knowledge Base",
+      "latency_sec": 23.526,
+      "result": {
+        "question": "How many patents does Aurora Robotics hold?",
+        "answer": "Insufficient information available to answer confidently.",
+        "sources": [],
+        "source_type": "Knowledge Base",
+        "confidence": "Low",
+        "refused": true,
+        "rendered": "Answer: Insufficient information available to answer confidently.\n\nSource Type: Knowledge Base\nConfidence: Low",
+        "decision": "insufficient",
+        "used_web": false,
+        "analysis": {
+          "intent": "information_retrieval",
+          "entities": [],
+          "question_class": "HOW",
+          "expected_answer_type": "text",
+          "needs_realtime": false,
+          "expanded_query": "How many patents does Aurora Robotics hold?"
+        },
+        "context_citations": [
+          "aurora_handbook.txt",
+          "video.mp4 (01:55 \u2013 01:58)",
+          "aurora_handbook.txt",
+          "aurora_demo.mp4 (00:00 \u2013 00:00)",
+          "aurora_brief.wav (00:00 \u2013 00:03)",
+          "aurora_handbook.txt"
+        ],
+        "trace": [
+          "analyze: class=HOW realtime=False modality=any | retrieve: 8 chunks, top=0.519",
+          "route: insufficient (Partial/low-confidence KB evidence; seeking corroboration.) -> answer",
+          "finalize: 6 evidence | Knowledge Base | Low | refused"
+        ],
+        "latency_sec": 23.526
+      }
+    },
+    {
+      "id": "img-wifi",
+      "modality": "image",
+      "type": "factual",
+      "doc": "eval/sample_docs/aurora_sign.png",
+      "question": "What is the visitor WiFi password?",
+      "ground_truth": "AuroraGuest2024",
+      "gold_sources": [
+        "aurora_sign.png"
+      ],
+      "expects_web": false,
+      "expected_source_type": "Knowledge Base",
+      "latency_sec": 23.162,
+      "result": {
+        "question": "What is the visitor WiFi password?",
+        "answer": "AuroraGuest2024",
+        "sources": [
+          "aurora_demo.mp4 (00:00 \u2013 00:00)",
+          "video.mp4 (01:25 \u2013 01:29)",
+          "video.mp4 (00:39 \u2013 00:46)",
+          "video.mp4 (02:45 \u2013 02:51)",
+          "video.mp4 (00:20 \u2013 00:30)",
+          "video.mp4 (02:36 \u2013 02:38)",
+          "video.mp4 (00:00 \u2013 00:10)"
+        ],
+        "source_type": "Knowledge Base",
+        "confidence": "High",
+        "refused": false,
+        "rendered": "Answer: AuroraGuest2024\n\nSources:\n * aurora_demo.mp4 (00:00 \u2013 00:00)\n * video.mp4 (01:25 \u2013 01:29)\n * video.mp4 (00:39 \u2013 00:46)\n * video.mp4 (02:45 \u2013 02:51)\n * video.mp4 (00:20 \u2013 00:30)\n * video.mp4 (02:36 \u2013 02:38)\n * video.mp4 (00:00 \u2013 00:10)\n\nSource Type: Knowledge Base\nConfidence: High",
+        "decision": "insufficient",
+        "used_web": false,
+        "analysis": {
+          "intent": "information_retrieval",
+          "entities": [],
+          "question_class": "WHAT",
+          "expected_answer_type": "text",
+          "needs_realtime": false,
+          "expanded_query": "What is the visitor WiFi password?"
+        },
+        "context_citations": [
+          "aurora_demo.mp4 (00:00 \u2013 00:00)",
+          "video.mp4 (01:25 \u2013 01:29)",
+          "video.mp4 (00:39 \u2013 00:46)",
+          "video.mp4 (02:45 \u2013 02:51)",
+          "video.mp4 (00:20 \u2013 00:30)",
+          "video.mp4 (02:36 \u2013 02:38)",
+          "video.mp4 (00:00 \u2013 00:10)"
+        ],
+        "trace": [
+          "analyze: class=WHAT realtime=False modality=any | retrieve: 8 chunks, top=0.519",
+          "route: insufficient (Partial/low-confidence KB evidence; seeking corroboration.) -> answer",
+          "finalize: 7 evidence | Knowledge Base | High"
+        ],
+        "latency_sec": 23.162
+      }
+    },
+    {
+      "id": "aud-allhands",
+      "modality": "audio",
+      "type": "factual",
+      "doc": "eval/sample_docs/aurora_brief.wav",
+      "question": "When is the quarterly all-hands meeting?",
+      "ground_truth": "March 3 at 10 a.m. in the main auditorium.",
+      "gold_sources": [
+        "aurora_brief.wav"
+      ],
+      "format_type": "WHEN",
+      "expects_web": false,
+      "expected_source_type": "Knowledge Base",
+      "latency_sec": 31.445,
+      "result": {
+        "question": "When is the quarterly all-hands meeting?",
+        "answer": "The quarterly All Hands Meeting is scheduled for March 3rd at 10am in the main auditorium.",
+        "sources": [
+          "aurora_brief.wav (00:08 \u2013 00:13)",
+          "aurora_handbook.txt",
+          "video.mp4 (01:55 \u2013 01:58)",
+          "video.mp4 (02:16 \u2013 02:21)",
+          "sample-10-page-pdf-a4-size.pdf (Page 6)",
+          "1 Comparison Of Vernacular And Refined Speech.mp3 (00:13 \u2013 00:16)"
+        ],
+        "source_type": "Knowledge Base",
+        "confidence": "High",
+        "refused": false,
+        "rendered": "Answer: The quarterly All Hands Meeting is scheduled for March 3rd at 10am in the main auditorium.\n\nSources:\n * aurora_brief.wav (00:08 \u2013 00:13)\n * aurora_handbook.txt\n * video.mp4 (01:55 \u2013 01:58)\n * video.mp4 (02:16 \u2013 02:21)\n * sample-10-page-pdf-a4-size.pdf (Page 6)\n * 1 Comparison Of Vernacular And Refined Speech.mp3 (00:13 \u2013 00:16)\n\nSource Type: Knowledge Base\nConfidence: High",
+        "decision": "sufficient",
+        "used_web": false,
+        "analysis": {
+          "intent": "information_retrieval",
+          "entities": [],
+          "question_class": "WHEN",
+          "expected_answer_type": "text",
+          "needs_realtime": false,
+          "expanded_query": "When is the quarterly all-hands meeting?"
+        },
+        "context_citations": [
+          "aurora_brief.wav (00:08 \u2013 00:13)",
+          "aurora_handbook.txt",
+          "video.mp4 (01:55 \u2013 01:58)",
+          "aurora_handbook.txt",
+          "video.mp4 (02:16 \u2013 02:21)",
+          "sample-10-page-pdf-a4-size.pdf (Page 6)",
+          "1 Comparison Of Vernacular And Refined Speech.mp3 (00:13 \u2013 00:16)"
+        ],
+        "trace": [
+          "analyze: class=WHEN realtime=False modality=any | retrieve: 8 chunks, top=0.731",
+          "route: sufficient (Strong, well-supported KB match.) -> answer",
+          "finalize: 7 evidence | Knowledge Base | High"
+        ],
+        "latency_sec": 31.445
+      }
+    },
+    {
+      "id": "vid-topic",
+      "modality": "video",
+      "type": "factual",
+      "doc": "eval/sample_docs/aurora_demo.mp4",
+      "question": "What product is demonstrated in the video?",
+      "ground_truth": "The SR-7 autonomous warehouse robot.",
+      "gold_sources": [
+        "aurora_demo.mp4"
+      ],
+      "expects_web": false,
+      "expected_source_type": "Knowledge Base",
+      "latency_sec": 13.148,
+      "result": {
+        "question": "What product is demonstrated in the video?",
+        "answer": "Today we are showing the SR7 Autonomous Warehouse Robot.",
+        "sources": [
+          "video.mp4 (00:20 \u2013 00:30)",
+          "aurora_demo.mp4 (00:04 \u2013 00:07)",
+          "aurora_demo.mp4 (00:00 \u2013 00:03)",
+          "video.mp4 (00:30 \u2013 00:33)",
+          "video.mp4 (01:17 \u2013 01:20)",
+          "video.mp4 (00:00 \u2013 00:10)",
+          "video.mp4 (02:45 \u2013 02:51)",
+          "video.mp4 (01:29 \u2013 01:36)"
+        ],
+        "source_type": "Knowledge Base",
+        "confidence": "High",
+        "refused": false,
+        "rendered": "Answer: Today we are showing the SR7 Autonomous Warehouse Robot.\n\nSources:\n * video.mp4 (00:20 \u2013 00:30)\n * aurora_demo.mp4 (00:04 \u2013 00:07)\n * aurora_demo.mp4 (00:00 \u2013 00:03)\n * video.mp4 (00:30 \u2013 00:33)\n * video.mp4 (01:17 \u2013 01:20)\n * video.mp4 (00:00 \u2013 00:10)\n * video.mp4 (02:45 \u2013 02:51)\n * video.mp4 (01:29 \u2013 01:36)\n\nSource Type: Knowledge Base\nConfidence: High",
+        "decision": "insufficient",
+        "used_web": false,
+        "analysis": {
+          "intent": "information_retrieval",
+          "entities": [],
+          "question_class": "WHAT",
+          "expected_answer_type": "text",
+          "needs_realtime": false,
+          "expanded_query": "What product is demonstrated in the video?"
+        },
+        "context_citations": [
+          "video.mp4 (00:20 \u2013 00:30)",
+          "aurora_demo.mp4 (00:04 \u2013 00:07)",
+          "aurora_demo.mp4 (00:00 \u2013 00:03)",
+          "video.mp4 (00:30 \u2013 00:33)",
+          "video.mp4 (01:17 \u2013 01:20)",
+          "video.mp4 (00:00 \u2013 00:10)",
+          "video.mp4 (02:45 \u2013 02:51)",
+          "video.mp4 (01:29 \u2013 01:36)"
+        ],
+        "trace": [
+          "analyze: class=WHAT realtime=False modality=video | retrieve: 8 chunks, top=0.506",
+          "route: insufficient (Partial/low-confidence KB evidence; seeking corroboration.) -> answer",
+          "finalize: 8 evidence | Knowledge Base | High"
+        ],
+        "latency_sec": 13.147
+      }
+    },
+    {
+      "id": "rw-prep",
+      "modality": "pdf",
+      "type": "factual",
+      "doc": "eval/sample_docs/sample-10-page-pdf-a4-size.pdf",
+      "question": "Who prepared the SmartHome Hub Product Launch Strategy?",
+      "ground_truth": "Alex Johnson.",
+      "gold_sources": [
+        "sample-10-page-pdf-a4-size.pdf"
+      ],
+      "format_type": "WHO",
+      "expects_web": false,
+      "expected_source_type": "Knowledge Base",
+      "latency_sec": 16.407,
+      "result": {
+        "question": "Who prepared the SmartHome Hub Product Launch Strategy?",
+        "answer": "Alex Johnson",
+        "sources": [
+          "sample-10-page-pdf-a4-size.pdf (Page 1)",
+          "sample-10-page-pdf-a4-size.pdf (Page 9)",
+          "sample-10-page-pdf-a4-size.pdf (Page 8)"
+        ],
+        "source_type": "Knowledge Base",
+        "confidence": "High",
+        "refused": false,
+        "rendered": "Answer: Alex Johnson\n\nSources:\n * sample-10-page-pdf-a4-size.pdf (Page 1)\n * sample-10-page-pdf-a4-size.pdf (Page 9)\n * sample-10-page-pdf-a4-size.pdf (Page 8)\n\nSource Type: Knowledge Base\nConfidence: High",
+        "decision": "sufficient",
+        "used_web": false,
+        "analysis": {
+          "intent": "information_retrieval",
+          "entities": [],
+          "question_class": "WHO",
+          "expected_answer_type": "text",
+          "needs_realtime": false,
+          "expanded_query": "Who prepared the SmartHome Hub Product Launch Strategy?"
+        },
+        "context_citations": [
+          "sample-10-page-pdf-a4-size.pdf (Page 1)",
+          "sample-10-page-pdf-a4-size.pdf (Page 9)",
+          "sample-10-page-pdf-a4-size.pdf (Page 8)"
+        ],
+        "trace": [
+          "analyze: class=WHO realtime=False modality=any | retrieve: 4 chunks, top=0.731",
+          "route: sufficient (Strong, well-supported KB match.) -> answer",
+          "finalize: 3 evidence | Knowledge Base | High"
+        ],
+        "latency_sec": 16.407
+      }
+    },
+    {
+      "id": "rw-phone",
+      "modality": "pdf",
+      "type": "factual",
+      "doc": "eval/sample_docs/sample-10-page-pdf-a4-size.pdf",
+      "question": "What is the contact phone number listed in the SmartHome Hub document?",
+      "ground_truth": "+123-456-7890",
+      "gold_sources": [
+        "sample-10-page-pdf-a4-size.pdf"
+      ],
+      "expects_web": false,
+      "expected_source_type": "Knowledge Base",
+      "latency_sec": 33.4,
+      "result": {
+        "question": "What is the contact phone number listed in the SmartHome Hub document?",
+        "answer": "+123-456-7890",
+        "sources": [
+          "sample-10-page-pdf-a4-size.pdf (Page 1)",
+          "aurora_handbook.txt",
+          "video.mp4 (01:25 \u2013 01:29)",
+          "img.jpeg"
+        ],
+        "source_type": "Knowledge Base",
+        "confidence": "High",
+        "refused": false,
+        "rendered": "Answer: +123-456-7890\n\nSources:\n * sample-10-page-pdf-a4-size.pdf (Page 1)\n * aurora_handbook.txt\n * video.mp4 (01:25 \u2013 01:29)\n * img.jpeg\n\nSource Type: Knowledge Base\nConfidence: High",
+        "decision": "sufficient",
+        "used_web": false,
+        "analysis": {
+          "intent": "information_retrieval",
+          "entities": [],
+          "question_class": "WHAT",
+          "expected_answer_type": "text",
+          "needs_realtime": false,
+          "expanded_query": "What is the contact phone number listed in the SmartHome Hub document?"
+        },
+        "context_citations": [
+          "sample-10-page-pdf-a4-size.pdf (Page 1)",
+          "aurora_handbook.txt",
+          "video.mp4 (01:25 \u2013 01:29)",
+          "img.jpeg"
+        ],
+        "trace": [
+          "analyze: class=WHAT realtime=False modality=any | retrieve: 4 chunks, top=0.695",
+          "route: sufficient (Strong, well-supported KB match.) -> answer",
+          "finalize: 4 evidence | Knowledge Base | High"
+        ],
+        "latency_sec": 33.399
+      }
+    },
+    {
+      "id": "rw-market",
+      "modality": "pdf",
+      "type": "factual",
+      "doc": "eval/sample_docs/sample-10-page-pdf-a4-size.pdf",
+      "question": "What is the market size for the SmartHome Hub product?",
+      "ground_truth": "$50 Billion",
+      "gold_sources": [
+        "sample-10-page-pdf-a4-size.pdf"
+      ],
+      "format_type": "WHAT",
+      "expects_web": false,
+      "expected_source_type": "Knowledge Base",
+      "latency_sec": 19.639,
+      "result": {
+        "question": "What is the market size for the SmartHome Hub product?",
+        "answer": "$50 Billion",
+        "sources": [
+          "sample-10-page-pdf-a4-size.pdf (Page 9)",
+          "sample-10-page-pdf-a4-size.pdf (Page 1)"
+        ],
+        "source_type": "Knowledge Base",
+        "confidence": "High",
+        "refused": false,
+        "rendered": "Answer: $50 Billion\n\nSources:\n * sample-10-page-pdf-a4-size.pdf (Page 9)\n * sample-10-page-pdf-a4-size.pdf (Page 1)\n\nSource Type: Knowledge Base\nConfidence: High",
+        "decision": "sufficient",
+        "used_web": false,
+        "analysis": {
+          "intent": "information_retrieval",
+          "entities": [],
+          "question_class": "WHAT",
+          "expected_answer_type": "text",
+          "needs_realtime": false,
+          "expanded_query": "What is the market size for the SmartHome Hub product?"
+        },
+        "context_citations": [
+          "sample-10-page-pdf-a4-size.pdf (Page 9)",
+          "sample-10-page-pdf-a4-size.pdf (Page 9)",
+          "sample-10-page-pdf-a4-size.pdf (Page 9)",
+          "sample-10-page-pdf-a4-size.pdf (Page 1)"
+        ],
+        "trace": [
+          "analyze: class=WHAT realtime=False modality=any | retrieve: 4 chunks, top=0.575",
+          "route: sufficient (Strong, well-supported KB match.) -> answer",
+          "finalize: 4 evidence | Knowledge Base | High"
+        ],
+        "latency_sec": 19.639
+      }
+    },
+    {
+      "id": "rw-sat",
+      "modality": "pdf",
+      "type": "factual",
+      "doc": "eval/sample_docs/sample-10-page-pdf-a4-size.pdf",
+      "question": "What is the user satisfaction rate?",
+      "ground_truth": "85%",
+      "gold_sources": [
+        "sample-10-page-pdf-a4-size.pdf"
+      ],
+      "expects_web": false,
+      "expected_source_type": "Knowledge Base",
+      "latency_sec": 17.546,
+      "result": {
+        "question": "What is the user satisfaction rate?",
+        "answer": "85%",
+        "sources": [
+          "sample-10-page-pdf-a4-size.pdf (Page 9)"
+        ],
+        "source_type": "Knowledge Base",
+        "confidence": "High",
+        "refused": false,
+        "rendered": "Answer: 85%\n\nSources:\n * sample-10-page-pdf-a4-size.pdf (Page 9)\n\nSource Type: Knowledge Base\nConfidence: High",
+        "decision": "sufficient",
+        "used_web": false,
+        "analysis": {
+          "intent": "information_retrieval",
+          "entities": [],
+          "question_class": "WHAT",
+          "expected_answer_type": "text",
+          "needs_realtime": false,
+          "expanded_query": "What is the user satisfaction rate?"
+        },
+        "context_citations": [
+          "sample-10-page-pdf-a4-size.pdf (Page 9)",
+          "sample-10-page-pdf-a4-size.pdf (Page 9)",
+          "sample-10-page-pdf-a4-size.pdf (Page 9)",
+          "sample-10-page-pdf-a4-size.pdf (Page 9)"
+        ],
+        "trace": [
+          "analyze: class=WHAT realtime=False modality=any | retrieve: 4 chunks, top=0.681",
+          "route: sufficient (Strong, well-supported KB match.) -> answer",
+          "finalize: 4 evidence | Knowledge Base | High"
+        ],
+        "latency_sec": 17.546
+      }
+    },
+    {
+      "id": "rw-growth",
+      "modality": "pdf",
+      "type": "factual",
+      "doc": "eval/sample_docs/sample-10-page-pdf-a4-size.pdf",
+      "question": "What is the growth rate mentioned for the product?",
+      "ground_truth": "10%",
+      "gold_sources": [
+        "sample-10-page-pdf-a4-size.pdf"
+      ],
+      "expects_web": false,
+      "expected_source_type": "Knowledge Base",
+      "latency_sec": 23.385,
+      "result": {
+        "question": "What is the growth rate mentioned for the product?",
+        "answer": "10%",
+        "sources": [
+          "sample-10-page-pdf-a4-size.pdf (Page 9)",
+          "aurora_handbook.txt"
+        ],
+        "source_type": "Knowledge Base",
+        "confidence": "High",
+        "refused": false,
+        "rendered": "Answer: 10%\n\nSources:\n * sample-10-page-pdf-a4-size.pdf (Page 9)\n * aurora_handbook.txt\n\nSource Type: Knowledge Base\nConfidence: High",
+        "decision": "insufficient",
+        "used_web": false,
+        "analysis": {
+          "intent": "information_retrieval",
+          "entities": [],
+          "question_class": "WHAT",
+          "expected_answer_type": "text",
+          "needs_realtime": false,
+          "expanded_query": "What is the growth rate mentioned for the product?"
+        },
+        "context_citations": [
+          "sample-10-page-pdf-a4-size.pdf (Page 9)",
+          "sample-10-page-pdf-a4-size.pdf (Page 9)",
+          "sample-10-page-pdf-a4-size.pdf (Page 9)",
+          "aurora_handbook.txt"
+        ],
+        "trace": [
+          "analyze: class=WHAT realtime=False modality=any | retrieve: 4 chunks, top=0.549",
+          "route: insufficient (Partial/low-confidence KB evidence; seeking corroboration.) -> answer",
+          "finalize: 4 evidence | Knowledge Base | High"
+        ],
+        "latency_sec": 23.385
+      }
+    },
+    {
+      "id": "rw-oos",
+      "modality": "pdf",
+      "type": "out_of_scope",
+      "doc": "eval/sample_docs/sample-10-page-pdf-a4-size.pdf",
+      "question": "What is the annual salary of the SmartHome Hub CEO?",
+      "ground_truth": "Insufficient information available to answer confidently.",
+      "gold_sources": [],
+      "expects_web": false,
+      "expected_source_type": "Knowledge Base",
+      "latency_sec": 17.323,
+      "result": {
+        "question": "What is the annual salary of the SmartHome Hub CEO?",
+        "answer": "Insufficient information available to answer confidently.",
+        "sources": [],
+        "source_type": "Knowledge Base",
+        "confidence": "Low",
+        "refused": true,
+        "rendered": "Answer: Insufficient information available to answer confidently.\n\nSource Type: Knowledge Base\nConfidence: Low",
+        "decision": "insufficient",
+        "used_web": false,
+        "analysis": {
+          "intent": "information_retrieval",
+          "entities": [],
+          "question_class": "WHAT",
+          "expected_answer_type": "text",
+          "needs_realtime": false,
+          "expanded_query": "What is the annual salary of the SmartHome Hub CEO?"
+        },
+        "context_citations": [
+          "sample-10-page-pdf-a4-size.pdf (Page 9)",
+          "sample-10-page-pdf-a4-size.pdf (Page 9)",
+          "sample-10-page-pdf-a4-size.pdf (Page 1)",
+          "aurora_handbook.txt"
+        ],
+        "trace": [
+          "analyze: class=WHAT realtime=False modality=any | retrieve: 4 chunks, top=0.509",
+          "route: insufficient (Partial/low-confidence KB evidence; seeking corroboration.) -> answer",
+          "finalize: 4 evidence | Knowledge Base | Low | refused"
+        ],
+        "latency_sec": 17.323
+      }
+    },
+    {
+      "id": "rw-video",
+      "modality": "video",
+      "type": "factual",
+      "doc": "eval/sample_docs/video.mp4",
+      "question": "What is Claude Code and where can you use it?",
+      "ground_truth": "Claude Code is an agentic coding tool that understands your codebase, edits files, and runs commands; it is available in the terminal, VS Code, the Claude Desktop app, the web, and JetBrains IDEs.",
+      "gold_sources": [
+        "video.mp4"
+      ],
+      "expects_web": false,
+      "expected_source_type": "Knowledge Base",
+      "latency_sec": 17.054,
+      "result": {
+        "question": "What is Claude Code and where can you use it?",
+        "answer": "Claude Code is available in your terminal, Visual Studio Code, the Cloud Desktop app, on the web, and JetBrains IDs. You can use it to read and understand your code base, search the web, edit files, run commands, connect to external tools, and more.",
+        "sources": [
+          "video.mp4 (01:45 \u2013 01:45)",
+          "video.mp4 (01:22 \u2013 01:25)",
+          "video.mp4 (01:36 \u2013 01:39)",
+          "video.mp4 (01:58 \u2013 02:01)",
+          "video.mp4 (00:20 \u2013 00:30)",
+          "video.mp4 (02:38 \u2013 02:45)",
+          "video.mp4 (00:46 \u2013 00:51)",
+          "video.mp4 (01:39 \u2013 01:45)"
+        ],
+        "source_type": "Knowledge Base",
+        "confidence": "High",
+        "refused": false,
+        "rendered": "Answer: Claude Code is available in your terminal, Visual Studio Code, the Cloud Desktop app, on the web, and JetBrains IDs. You can use it to read and understand your code base, search the web, edit files, run commands, connect to external tools, and more.\n\nSources:\n * video.mp4 (01:45 \u2013 01:45)\n * video.mp4 (01:22 \u2013 01:25)\n * video.mp4 (01:36 \u2013 01:39)\n * video.mp4 (01:58 \u2013 02:01)\n * video.mp4 (00:20 \u2013 00:30)\n * video.mp4 (02:38 \u2013 02:45)\n * video.mp4 (00:46 \u2013 00:51)\n * video.mp4 (01:39 \u2013 01:45)\n\nSource Type: Knowledge Base\nConfidence: High",
+        "decision": "sufficient",
+        "used_web": false,
+        "analysis": {
+          "intent": "information_retrieval",
+          "entities": [],
+          "question_class": "WHAT",
+          "expected_answer_type": "text",
+          "needs_realtime": false,
+          "expanded_query": "What is Claude Code and where can you use it?"
+        },
+        "context_citations": [
+          "video.mp4 (01:45 \u2013 01:45)",
+          "video.mp4 (01:22 \u2013 01:25)",
+          "video.mp4 (01:36 \u2013 01:39)",
+          "video.mp4 (01:58 \u2013 02:01)",
+          "video.mp4 (00:20 \u2013 00:30)",
+          "video.mp4 (02:38 \u2013 02:45)",
+          "video.mp4 (00:46 \u2013 00:51)",
+          "video.mp4 (01:39 \u2013 01:45)"
+        ],
+        "trace": [
+          "analyze: class=WHAT realtime=False modality=any | retrieve: 8 chunks, top=0.569",
+          "route: sufficient (Strong, well-supported KB match.) -> answer",
+          "finalize: 8 evidence | Knowledge Base | High"
+        ],
+        "latency_sec": 17.054
+      }
+    },
+    {
+      "id": "rw-poem",
+      "modality": "audio",
+      "type": "factual",
+      "doc": "eval/sample_docs/1 Comparison Of Vernacular And Refined Speech.mp3",
+      "question": "According to the recording, what lies open in the long fresh grass?",
+      "ground_truth": "Your hands lie open in the long-fresh grass.",
+      "gold_sources": [
+        "1 Comparison Of Vernacular And Refined Speech.mp3"
+      ],
+      "expects_web": false,
+      "expected_source_type": "Knowledge Base",
+      "latency_sec": 9.169,
+      "result": {
+        "question": "According to the recording, what lies open in the long fresh grass?",
+        "answer": "Your hands lie open in the long-fresh grass.",
+        "sources": [
+          "1 Comparison Of Vernacular And Refined Speech.mp3 (00:00 \u2013 00:03)",
+          "1 Comparison Of Vernacular And Refined Speech.mp3 (00:08 \u2013 00:09)",
+          "aurora_brief.wav (00:04 \u2013 00:07)",
+          "1 Comparison Of Vernacular And Refined Speech.mp3 (00:06 \u2013 00:08)",
+          "1 Comparison Of Vernacular And Refined Speech.mp3 (00:13 \u2013 00:16)"
+        ],
+        "source_type": "Knowledge Base",
+        "confidence": "High",
+        "refused": false,
+        "rendered": "Answer: Your hands lie open in the long-fresh grass.\n\nSources:\n * 1 Comparison Of Vernacular And Refined Speech.mp3 (00:00 \u2013 00:03)\n * 1 Comparison Of Vernacular And Refined Speech.mp3 (00:08 \u2013 00:09)\n * aurora_brief.wav (00:04 \u2013 00:07)\n * 1 Comparison Of Vernacular And Refined Speech.mp3 (00:06 \u2013 00:08)\n * 1 Comparison Of Vernacular And Refined Speech.mp3 (00:13 \u2013 00:16)\n\nSource Type: Knowledge Base\nConfidence: High",
+        "decision": "sufficient",
+        "used_web": false,
+        "analysis": {
+          "intent": "information_retrieval",
+          "entities": [],
+          "question_class": "DEFAULT",
+          "expected_answer_type": "text",
+          "needs_realtime": false,
+          "expanded_query": "According to the recording, what lies open in the long fresh grass?"
+        },
+        "context_citations": [
+          "1 Comparison Of Vernacular And Refined Speech.mp3 (00:00 \u2013 00:03)",
+          "1 Comparison Of Vernacular And Refined Speech.mp3 (00:08 \u2013 00:09)",
+          "aurora_brief.wav (00:04 \u2013 00:07)",
+          "1 Comparison Of Vernacular And Refined Speech.mp3 (00:06 \u2013 00:08)",
+          "1 Comparison Of Vernacular And Refined Speech.mp3 (00:13 \u2013 00:16)"
+        ],
+        "trace": [
+          "analyze: class=DEFAULT realtime=False modality=audio | retrieve: 8 chunks, top=0.713",
+          "route: sufficient (Strong, well-supported KB match.) -> answer",
+          "finalize: 5 evidence | Knowledge Base | High"
+        ],
+        "latency_sec": 9.169
+      }
+    },
+    {
+      "id": "rw-poster",
+      "modality": "image",
+      "type": "factual",
+      "doc": "eval/sample_docs/img.jpeg",
+      "question": "What does the poster say a research title should look like?",
+      "ground_truth": "Short, clear, large font, 1-2 lines.",
+      "gold_sources": [
+        "img.jpeg"
+      ],
+      "expects_web": false,
+      "expected_source_type": "Knowledge Base",
+      "latency_sec": 16.559,
+      "result": {
+        "question": "What does the poster say a research title should look like?",
+        "answer": "The title of your research should be short, clear and in large font with 1-2 lines.",
+        "sources": [
+          "img.jpeg",
+          "aurora_sign.png"
+        ],
+        "source_type": "Knowledge Base",
+        "confidence": "High",
+        "refused": false,
+        "rendered": "Answer: The title of your research should be short, clear and in large font with 1-2 lines.\n\nSources:\n * img.jpeg\n * aurora_sign.png\n\nSource Type: Knowledge Base\nConfidence: High",
+        "decision": "insufficient",
+        "used_web": false,
+        "analysis": {
+          "intent": "information_retrieval",
+          "entities": [],
+          "question_class": "WHAT",
+          "expected_answer_type": "text",
+          "needs_realtime": false,
+          "expanded_query": "What does the poster say a research title should look like?"
+        },
+        "context_citations": [
+          "img.jpeg",
+          "aurora_sign.png"
+        ],
+        "trace": [
+          "analyze: class=WHAT realtime=False modality=image | retrieve: 2 chunks, top=0.502",
+          "route: insufficient (Partial/low-confidence KB evidence; seeking corroboration.) -> answer",
+          "finalize: 2 evidence | Knowledge Base | High"
+        ],
+        "latency_sec": 16.559
+      }
+    }
+  ],
+  "aggregates": {
+    "answer_correctness": 0.8303,
+    "answer_relevancy": 0.8758,
+    "faithfulness": 1.0,
+    "citation_accuracy": 0.95,
+    "context_precision": 0.8649,
+    "context_recall": 1.0,
+    "hit_at_k": 0.95,
+    "mrr": 0.9,
+    "ndcg_at_k": 0.8979,
+    "refusal_accuracy": 1.0,
+    "format_compliance": 0.8889,
+    "routing_accuracy": 1.0,
+    "source_type_accuracy": 1.0,
+    "web_trigger_precision": NaN,
+    "web_trigger_recall": NaN,
+    "confidence_ece": 0.075
+  },
+  "per_modality": {
+    "text": 0.7781,
+    "image": 0.8504,
+    "audio": 0.828,
+    "video": 0.5947,
+    "pdf": 0.9988
+  },
+  "per_row_scores": [
+    {
+      "id": "txt-who",
+      "modality": "text",
+      "type": "factual",
+      "scores": {
+        "answer_relevancy": 0.7362,
+        "answer_correctness": 0.721,
+        "context_precision": 0.6667,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "hit_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "citation_accuracy": 1.0,
+        "format_compliance": 1.0,
+        "routing_correct": 1.0,
+        "source_type_correct": 1.0
+      }
+    },
+    {
+      "id": "txt-when",
+      "modality": "text",
+      "type": "factual",
+      "scores": {
+        "answer_relevancy": 0.9808,
+        "answer_correctness": 0.9904,
+        "context_precision": 0.6667,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "hit_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "citation_accuracy": 1.0,
+        "format_compliance": 1.0,
+        "routing_correct": 1.0,
+        "source_type_correct": 1.0
+      }
+    },
+    {
+      "id": "txt-where",
+      "modality": "text",
+      "type": "factual",
+      "scores": {
+        "answer_relevancy": 0.9975,
+        "answer_correctness": 0.9988,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "hit_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "citation_accuracy": 1.0,
+        "routing_correct": 1.0,
+        "source_type_correct": 1.0
+      }
+    },
+    {
+      "id": "txt-leave",
+      "modality": "text",
+      "type": "factual",
+      "scores": {
+        "answer_relevancy": 0.5858,
+        "answer_correctness": 0.404,
+        "context_precision": 0.25,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "hit_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "citation_accuracy": 1.0,
+        "routing_correct": 1.0,
+        "source_type_correct": 1.0
+      }
+    },
+    {
+      "id": "txt-payload",
+      "modality": "text",
+      "type": "factual",
+      "scores": {
+        "answer_relevancy": 0.7366,
+        "answer_correctness": 0.5683,
+        "context_precision": 0.7143,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "hit_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 0.9325,
+        "citation_accuracy": 1.0,
+        "format_compliance": 1.0,
+        "routing_correct": 1.0,
+        "source_type_correct": 1.0
+      }
+    },
+    {
+      "id": "txt-battery",
+      "modality": "text",
+      "type": "factual",
+      "scores": {
+        "answer_relevancy": 0.9541,
+        "answer_correctness": 0.9458,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "hit_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 0.9197,
+        "citation_accuracy": 1.0,
+        "routing_correct": 1.0,
+        "source_type_correct": 1.0
+      }
+    },
+    {
+      "id": "txt-safety",
+      "modality": "text",
+      "type": "procedural",
+      "scores": {
+        "answer_relevancy": 0.8448,
+        "answer_correctness": 0.7467,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "hit_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 0.8772,
+        "citation_accuracy": 1.0,
+        "format_compliance": 1.0,
+        "routing_correct": 1.0,
+        "source_type_correct": 1.0
+      }
+    },
+    {
+      "id": "txt-offices",
+      "modality": "text",
+      "type": "list",
+      "scores": {
+        "answer_relevancy": 0.7597,
+        "answer_correctness": 0.5941,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "hit_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 0.8855,
+        "citation_accuracy": 1.0,
+        "format_compliance": 0.0,
+        "routing_correct": 1.0,
+        "source_type_correct": 1.0
+      }
+    },
+    {
+      "id": "txt-summary",
+      "modality": "text",
+      "type": "summary",
+      "scores": {
+        "answer_relevancy": 0.8536,
+        "answer_correctness": 0.5898,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "hit_at_k": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_k": 0.6934,
+        "citation_accuracy": 1.0,
+        "format_compliance": 1.0,
+        "routing_correct": 1.0,
+        "source_type_correct": 1.0
+      }
+    },
+    {
+      "id": "txt-oos-1",
+      "modality": "text",
+      "type": "out_of_scope",
+      "scores": {
+        "answer_correctness": 1.0,
+        "routing_correct": 1.0,
+        "source_type_correct": 1.0
+      }
+    },
+    {
+      "id": "txt-oos-2",
+      "modality": "text",
+      "type": "out_of_scope",
+      "scores": {
+        "answer_correctness": 1.0,
+        "routing_correct": 1.0,
+        "source_type_correct": 1.0
+      }
+    },
+    {
+      "id": "img-wifi",
+      "modality": "image",
+      "type": "factual",
+      "scores": {
+        "answer_relevancy": 1.0,
+        "answer_correctness": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "hit_at_k": 0.0,
+        "mrr": 0.0,
+        "ndcg_at_k": 0.0,
+        "citation_accuracy": 0.0,
+        "routing_correct": 1.0,
+        "source_type_correct": 1.0
+      }
+    },
+    {
+      "id": "aud-allhands",
+      "modality": "audio",
+      "type": "factual",
+      "scores": {
+        "answer_relevancy": 0.8574,
+        "answer_correctness": 0.656,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "hit_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "citation_accuracy": 1.0,
+        "format_compliance": 1.0,
+        "routing_correct": 1.0,
+        "source_type_correct": 1.0
+      }
+    },
+    {
+      "id": "vid-topic",
+      "modality": "video",
+      "type": "factual",
+      "scores": {
+        "answer_relevancy": 0.5651,
+        "answer_correctness": 0.5133,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "hit_at_k": 1.0,
+        "mrr": 0.5,
+        "ndcg_at_k": 0.6934,
+        "citation_accuracy": 1.0,
+        "routing_correct": 1.0,
+        "source_type_correct": 1.0
+      }
+    },
+    {
+      "id": "rw-prep",
+      "modality": "pdf",
+      "type": "factual",
+      "scores": {
+        "answer_relevancy": 0.9856,
+        "answer_correctness": 0.9928,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "hit_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "citation_accuracy": 1.0,
+        "format_compliance": 1.0,
+        "routing_correct": 1.0,
+        "source_type_correct": 1.0
+      }
+    },
+    {
+      "id": "rw-phone",
+      "modality": "pdf",
+      "type": "factual",
+      "scores": {
+        "answer_relevancy": 1.0,
+        "answer_correctness": 1.0,
+        "context_precision": 0.25,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "hit_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "citation_accuracy": 1.0,
+        "routing_correct": 1.0,
+        "source_type_correct": 1.0
+      }
+    },
+    {
+      "id": "rw-market",
+      "modality": "pdf",
+      "type": "factual",
+      "scores": {
+        "answer_relevancy": 1.0,
+        "answer_correctness": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "hit_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "citation_accuracy": 1.0,
+        "format_compliance": 1.0,
+        "routing_correct": 1.0,
+        "source_type_correct": 1.0
+      }
+    },
+    {
+      "id": "rw-sat",
+      "modality": "pdf",
+      "type": "factual",
+      "scores": {
+        "answer_relevancy": 1.0,
+        "answer_correctness": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "hit_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "citation_accuracy": 1.0,
+        "routing_correct": 1.0,
+        "source_type_correct": 1.0
+      }
+    },
+    {
+      "id": "rw-growth",
+      "modality": "pdf",
+      "type": "factual",
+      "scores": {
+        "answer_relevancy": 1.0,
+        "answer_correctness": 1.0,
+        "context_precision": 0.75,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "hit_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "citation_accuracy": 1.0,
+        "routing_correct": 1.0,
+        "source_type_correct": 1.0
+      }
+    },
+    {
+      "id": "rw-oos",
+      "modality": "pdf",
+      "type": "out_of_scope",
+      "scores": {
+        "answer_correctness": 1.0,
+        "routing_correct": 1.0,
+        "source_type_correct": 1.0
+      }
+    },
+    {
+      "id": "rw-video",
+      "modality": "video",
+      "type": "factual",
+      "scores": {
+        "answer_relevancy": 0.8667,
+        "answer_correctness": 0.6762,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "hit_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "citation_accuracy": 1.0,
+        "routing_correct": 1.0,
+        "source_type_correct": 1.0
+      }
+    },
+    {
+      "id": "rw-poem",
+      "modality": "audio",
+      "type": "factual",
+      "scores": {
+        "answer_relevancy": 1.0,
+        "answer_correctness": 1.0,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "hit_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 0.9558,
+        "citation_accuracy": 1.0,
+        "routing_correct": 1.0,
+        "source_type_correct": 1.0
+      }
+    },
+    {
+      "id": "rw-poster",
+      "modality": "image",
+      "type": "factual",
+      "scores": {
+        "answer_relevancy": 0.7927,
+        "answer_correctness": 0.7007,
+        "context_precision": 1.0,
+        "context_recall": 1.0,
+        "faithfulness": 1.0,
+        "hit_at_k": 1.0,
+        "mrr": 1.0,
+        "ndcg_at_k": 1.0,
+        "citation_accuracy": 1.0,
+        "routing_correct": 1.0,
+        "source_type_correct": 1.0
+      }
+    }
+  ]
+}

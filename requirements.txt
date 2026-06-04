@@ -1,0 +1,46 @@
+# ── Agentic Multimodal RAG — dependencies ───────────────────────────────────
+# Pinned to ranges that are known to co-install on Python 3.10–3.12 (M-series mac).
+
+# Agentic orchestration (LangGraph StateGraph + conditional edges)
+langgraph>=0.2,<1
+
+# Retrieval / vector store
+chromadb>=0.5,<2
+# Lexical BM25 uses SQLite FTS5 (stdlib) — no third-party BM25 dependency.
+langchain-ollama>=0.2,<1          # OllamaEmbeddings + ChatOllama (generation)
+langchain-core>=0.3,<1
+langchain-chroma>=0.1.4,<1
+
+# Reranker (optional, lazy-loaded; pulls torch + sentence-transformers)
+sentence-transformers>=3.0,<6
+
+# ── Multimodal ingestion ────────────────────────────────────────────────────
+# PDF: layout-aware element typing + table structure
+unstructured[pdf]>=0.16,<0.17
+pymupdf>=1.24
+nltk>=3.8                          # unstructured tokenizer/POS data
+
+# Images / scanned PDFs: OCR
+pytesseract>=0.3.10               # requires system `tesseract` (brew install tesseract)
+pillow>=10.0
+
+# Audio / video: speech-to-text
+faster-whisper>=1.0               # CTranslate2 backend, no torch needed for STT
+# video frame extraction uses the system `ffmpeg` binary (brew install ffmpeg)
+
+# ── Web fallback ────────────────────────────────────────────────────────────
+tavily-python>=0.5
+
+# ── UI ──────────────────────────────────────────────────────────────────────
+streamlit>=1.36,<2
+
+# ── Evaluation harness ──────────────────────────────────────────────────────
+numpy>=1.26
+psutil>=5.9                        # peak-memory metric
+# ragas is optional (LLM-judge metrics); install separately if desired:
+#   pip install ragas
+
+# ── Tests ───────────────────────────────────────────────────────────────────
+pytest>=8.0
+pytest-cov>=5.0
+pytest-mock>=3.14
