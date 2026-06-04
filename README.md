@@ -190,14 +190,48 @@ documented* question rather than an unverified claim — see [Limitations](#limi
   ollama pull qwen2.5:3b
   ollama pull nomic-embed-text
   ```
-- **System binaries** (Homebrew on macOS):
+- **System binaries**: `ffmpeg` (audio/video) and `tesseract` (OCR), on your PATH:
   ```bash
+  # macOS (Homebrew)
   brew install ffmpeg tesseract
+  # Debian / Ubuntu
+  sudo apt-get update && sudo apt-get install -y ffmpeg tesseract-ocr
+  # Windows (winget) — or install each from its project site and add to PATH
+  winget install Gyan.FFmpeg UB-Mannheim.TesseractOCR
   ```
 - A **Tavily API key** for web fallback (free tier is fine) — optional; without it the
   system runs knowledge-base-only and refuses when the KB can't answer.
+- **~8 GB RAM and a few GB of free disk** for the models. On first run the embedding /
+  reranker / speech-to-text models are downloaded from Hugging Face, so an internet
+  connection is needed once; afterwards it runs offline (except optional web fallback).
 
-## Setup
+## Quickstart
+
+End-to-end, from nothing to a running app:
+
+1. Install **Ollama** and pull the models (see Prerequisites), and install **ffmpeg** + **tesseract**.
+2. Clone, create a venv, install:
+   ```bash
+   git clone https://github.com/Ilan-07/agentic-multimodal-rag.git
+   cd agentic-multimodal-rag
+   python3.12 -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+   pip install -r requirements.txt
+   ```
+3. (Optional) `cp .env.example .env` and set `TAVILY_API_KEY` for web fallback.
+4. **Verify everything is wired up** — this prints a green/red checklist (binaries, Ollama, models, key):
+   ```bash
+   python -m config --check
+   ```
+5. Run it:
+   ```bash
+   streamlit run app.py
+   ```
+
+> Just want to confirm the code is healthy without installing the model stack?
+> `pip install pytest pytest-cov pytest-mock langchain-core langgraph numpy pydantic pillow psutil && pytest`
+> runs the full suite with all heavy dependencies mocked — no Ollama required.
+
+## Setup (detail)
 
 ```bash
 git clone https://github.com/Ilan-07/agentic-multimodal-rag.git
